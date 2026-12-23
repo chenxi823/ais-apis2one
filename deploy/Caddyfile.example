@@ -1,0 +1,7 @@
+# 将 proxy.example.com 换成已指向本机的域名。
+proxy.example.com {
+    reverse_proxy 127.0.0.1:3060 {
+        # 及时转发流式响应。
+        flush_interval -1
+    }
+}
