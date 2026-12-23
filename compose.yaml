@@ -1,0 +1,40 @@
+services:
+  ais-apis2one:
+    build: .
+    image: ais-apis2one:local
+    restart: unless-stopped
+    init: true
+    mem_limit: 256m
+    environment:
+      AUTH_KEY: ${AUTH_KEY:?AUTH_KEY must be set in .env}
+      ADMIN_KEY: ${ADMIN_KEY:-}
+      PORT: 3060
+      HOST: 0.0.0.0
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      SESSION_TTL_MS: ${SESSION_TTL_MS:-604800000}
+      DB_PATH: /app/data/ais-proxy.db
+      GEMINI_API_BASE: ${GEMINI_API_BASE:-https://generativelanguage.googleapis.com}
+      UPSTREAM_PROXY: ${UPSTREAM_PROXY:-}
+      KEY_MIN_INTERVAL_MS: ${KEY_MIN_INTERVAL_MS:-200}
+      DEFAULT_COOLDOWN_MS: ${DEFAULT_COOLDOWN_MS:-60000}
+      DAILY_QUOTA_COOLDOWN_MS: ${DAILY_QUOTA_COOLDOWN_MS:-1800000}
+      TRANSIENT_COOLDOWN_MS: ${TRANSIENT_COOLDOWN_MS:-15000}
+      OVERLOAD_COOLDOWN_MS: ${OVERLOAD_COOLDOWN_MS:-5000}
+      MAX_RETRY_KEYS: ${MAX_RETRY_KEYS:-25}
+      RACE_INITIAL_CONCURRENCY: ${RACE_INITIAL_CONCURRENCY:-3}
+      RACE_MAX_CONCURRENCY: ${RACE_MAX_CONCURRENCY:-5}
+      HEDGE_DELAY_MS: ${HEDGE_DELAY_MS:-4000}
+      FIRST_BYTE_TIMEOUT_MS: ${FIRST_BYTE_TIMEOUT_MS:-120000}
+      REQUEST_TIMEOUT_MS: ${REQUEST_TIMEOUT_MS:-600000}
+      STREAM_IDLE_TIMEOUT_MS: ${STREAM_IDLE_TIMEOUT_MS:-60000}
+      DEFAULT_GEMINI_KEYS: ${DEFAULT_GEMINI_KEYS:-}
+    ports:
+      - "127.0.0.1:${PORT:-3060}:3060"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ais_apis2one_data:/app/data
+
+volumes:
+  ais_apis2one_data:
+    name: ais-apis2one-data

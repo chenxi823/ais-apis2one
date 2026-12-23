@@ -1,0 +1,21 @@
+[Unit]
+Description=AIS APIs2One - Google AI Studio API Key Rotation Proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ais-apis2one
+Group=ais-apis2one
+UMask=0077
+WorkingDirectory=/opt/ais-apis2one
+EnvironmentFile=/opt/ais-apis2one/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/ais-apis2one/dist/index.js
+Restart=always
+RestartSec=3
+MemoryMax=256M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

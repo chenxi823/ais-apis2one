@@ -1,0 +1,15 @@
+{
+  "name": "ais-apis2one",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight Google AI Studio (Gemini) API key rotation proxy with auto-failover and remote Web UI",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node start.mjs"
+  },
+  "license": "MIT"
+}

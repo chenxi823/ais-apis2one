@@ -1,0 +1,5 @@
+**
+!dist/
+!dist/index.js
+!THIRD_PARTY_NOTICES.md
+!LICENSE
